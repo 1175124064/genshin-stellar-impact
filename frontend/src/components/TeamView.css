@@ -1,0 +1,230 @@
+.team-view-loading {
+  padding: 1rem;
+  text-align: center;
+  color: var(--text-muted, #888);
+}
+
+.team-view {
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  padding-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.team-view-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+  flex-shrink: 0;
+}
+
+.team-view-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted, #888);
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.team-layout {
+  display: flex;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  flex: 1;
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.team-char-list {
+  flex-shrink: 0;
+  width: clamp(140px, 28vw, 200px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--bg-panel, #2a2a2e);
+  border-radius: 10px;
+  border: 1px solid var(--border, #444);
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.team-char-list-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  text-align: left;
+  align-self: flex-start;
+}
+
+.team-char-list-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.team-char-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border-radius: 8px;
+  cursor: grab;
+  background: var(--bg, #1a1a1e);
+  border: 2px solid transparent;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.team-char-item:hover {
+  background: var(--border, #333);
+}
+
+.team-char-item:active {
+  cursor: grabbing;
+}
+
+.team-char-item.team-dragging {
+  opacity: 0.6;
+}
+
+.team-char-avatar {
+  width: clamp(40px, 8vw, 52px);
+  height: clamp(40px, 8vw, 52px);
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.team-char-name {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team-slots-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel, #2a2a2e);
+  border-radius: 10px;
+  border: 1px solid var(--border, #444);
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.team-slots-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.team-slots {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.team-slot {
+  flex: 1;
+  min-width: 0;
+  min-height: 5rem;
+  border: 2px dashed var(--border, #555);
+  border-radius: 10px;
+  padding: 0.5rem;
+  transition: border-color 0.2s, background 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-slot.drag-over {
+  border-color: var(--accent, #6ab);
+  background: rgba(102, 170, 187, 0.12);
+}
+
+.team-slot-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.team-slot-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  cursor: grab;
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.team-slot-char:active {
+  cursor: grabbing;
+}
+
+.team-slot-char.team-dragging {
+  opacity: 0.6;
+}
+
+.team-slot-clear {
+  margin-top: 0.25rem;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border, #444);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.team-slot-clear:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.team-slot-avatar {
+  width: clamp(44px, 10vw, 56px);
+  height: clamp(44px, 10vw, 56px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.team-slot-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.team-slot-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.team-slot-exp {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.team-slot-empty {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.team-save-btn {
+  margin-top: 1rem;
+  flex-shrink: 0;
+}
+
+.team-message {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}

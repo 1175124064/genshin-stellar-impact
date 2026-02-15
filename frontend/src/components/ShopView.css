@@ -1,0 +1,220 @@
+.shop-view {
+  padding: 1rem;
+  padding-bottom: 5rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.shop-title {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+.shop-currency {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.shop-currency-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.shop-currency-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+.shop-currency-item strong {
+  color: var(--accent, #6ab);
+}
+.shop-currency-name {
+  color: var(--text-muted);
+}
+
+.shop-price-icon,
+.shop-buy-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 0.2rem;
+}
+.shop-buy-icon {
+  margin-right: 0.25rem;
+}
+
+.shop-loading,
+.shop-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--bg-panel, #2a2a2e);
+  border: 1px solid var(--border, #444);
+  border-radius: 12px;
+}
+
+.shop-item-icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--bg, #1a1a1e);
+}
+
+.shop-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.shop-item-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.shop-item-price {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.shop-item-buy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.shop-qty-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.shop-qty-input {
+  width: 4rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--border, #444);
+  border-radius: 6px;
+  background: var(--bg, #1a1a1e);
+  color: var(--text);
+  text-align: center;
+}
+
+.shop-buy-btn {
+  white-space: nowrap;
+}
+
+.shop-buy-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.shop-message {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+/* 购买确认弹框 */
+.shop-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+.shop-confirm-modal {
+  width: 100%;
+  max-width: 340px;
+  background: var(--bg-panel, #2a2a2e);
+  border: 1px solid var(--border, #444);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+.shop-confirm-title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-align: center;
+}
+.shop-confirm-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.shop-confirm-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--bg, #1a1a1e);
+}
+.shop-confirm-info {
+  flex: 1;
+  min-width: 0;
+}
+.shop-confirm-name {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.shop-confirm-qty {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.shop-confirm-total {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--accent, #6ab);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.shop-confirm-currency-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.shop-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.shop-confirm-cancel {
+  color: var(--text-muted);
+  border-color: var(--border, #444);
+}
+.shop-confirm-ok {
+  min-width: 6rem;
+}

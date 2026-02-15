@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.MonsterDropMapper">
+
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.MonsterDropPO">
+        <result column="monster_id" property="monsterId"/>
+        <result column="item_id" property="itemId"/>
+        <result column="item_name" property="itemName"/>
+        <result column="quantity" property="quantity"/>
+    </resultMap>
+
+    <select id="selectByMonsterId" resultMap="BaseResultMap">
+        SELECT monster_id, item_id, item_name, quantity
+        FROM monster_drop
+        WHERE monster_id = #{monsterId}
+    </select>
+</mapper>

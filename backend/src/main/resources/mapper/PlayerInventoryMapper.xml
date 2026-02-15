@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.PlayerInventoryMapper">
+
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.PlayerInventoryPO">
+        <result column="user_id" property="userId"/>
+        <result column="item_id" property="itemId"/>
+        <result column="quantity" property="quantity"/>
+    </resultMap>
+
+    <insert id="insert">
+        INSERT INTO player_inventory (user_id, item_id, quantity)
+        VALUES (#{userId}, #{itemId}, #{quantity})
+    </insert>
+
+    <update id="updateQuantity">
+        UPDATE player_inventory
+        SET quantity = #{quantity}
+        WHERE user_id = #{userId} AND item_id = #{itemId}
+    </update>
+
+    <select id="selectOne" resultMap="BaseResultMap">
+        SELECT user_id, item_id, quantity
+        FROM player_inventory
+        WHERE user_id = #{userId} AND item_id = #{itemId}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT user_id, item_id, quantity
+        FROM player_inventory
+        WHERE user_id = #{userId}
+        ORDER BY item_id
+    </select>
+</mapper>

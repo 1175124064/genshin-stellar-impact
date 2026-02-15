@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.PlayerTeamSlotMapper">
+
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.PlayerTeamSlotPO">
+        <result column="user_id" property="userId"/>
+        <result column="slot_index" property="slotIndex"/>
+        <result column="player_character_id" property="playerCharacterId"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT user_id, slot_index, player_character_id
+        FROM player_team_slot
+        WHERE user_id = #{userId}
+        ORDER BY slot_index
+    </select>
+
+    <insert id="replaceSlot">
+        INSERT INTO player_team_slot (user_id, slot_index, player_character_id)
+        VALUES (#{userId}, #{slotIndex}, #{playerCharacterId})
+        ON DUPLICATE KEY UPDATE player_character_id = #{playerCharacterId}
+    </insert>
+
+    <delete id="deleteByUserId">
+        DELETE FROM player_team_slot WHERE user_id = #{userId}
+    </delete>
+</mapper>

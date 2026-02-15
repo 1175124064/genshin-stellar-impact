@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.ShopProductMapper">
+
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.ShopProductPO">
+        <id column="id" property="id"/>
+        <result column="item_id" property="itemId"/>
+        <result column="quantity_per_purchase" property="quantityPerPurchase"/>
+        <result column="price_mora" property="priceMora"/>
+        <result column="price_primogems" property="pricePrimogems"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT id, item_id, quantity_per_purchase, price_mora, price_primogems
+        FROM shop_product
+        ORDER BY id
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT id, item_id, quantity_per_purchase, price_mora, price_primogems
+        FROM shop_product
+        WHERE id = #{id}
+    </select>
+</mapper>

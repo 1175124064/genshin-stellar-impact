@@ -1,0 +1,111 @@
+.level-up-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.level-up-modal {
+  background: var(--bg-panel, #2a2a2e);
+  border-radius: 12px;
+  border: 1px solid var(--border, #444);
+  max-width: 480px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.level-up-title {
+  margin: 0;
+  padding: 1rem 1.25rem 0.5rem;
+  font-size: 1.25rem;
+  color: var(--accent, #6ab);
+  text-align: center;
+}
+
+.level-up-body {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+}
+
+.level-up-portrait-wrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.level-up-portrait {
+  width: 120px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 8px;
+  background: var(--bg, #1a1a1e);
+}
+
+.level-up-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text, #eee);
+}
+
+.level-up-changes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.level-up-level-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border, #444);
+  margin-bottom: 0.25rem;
+}
+
+.level-up-level-label {
+  color: var(--text-muted, #888);
+  font-size: 0.85rem;
+}
+
+.level-up-level-value {
+  font-weight: 700;
+  color: var(--accent, #6ab);
+  font-size: 1rem;
+}
+
+.level-up-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.9rem;
+}
+
+.level-up-stat-label {
+  color: var(--text-muted, #888);
+}
+
+.level-up-stat-value {
+  color: var(--text, #ddd);
+}
+
+.level-up-stat-row.changed .level-up-stat-value {
+  color: var(--text, #fff);
+}
+
+.level-up-btn {
+  display: block;
+  width: calc(100% - 2.5rem);
+  margin: 0 1.25rem 1.25rem;
+}

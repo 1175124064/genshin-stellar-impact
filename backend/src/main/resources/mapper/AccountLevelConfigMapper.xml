@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.AccountLevelConfigMapper">
+    <select id="selectExpToNext" resultType="java.lang.Integer">
+        SELECT exp_to_next FROM account_level_config WHERE level = #{level}
+    </select>
+</mapper>

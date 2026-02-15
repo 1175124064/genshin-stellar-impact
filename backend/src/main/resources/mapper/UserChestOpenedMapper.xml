@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.UserChestOpenedMapper">
+    <insert id="insert">
+        INSERT INTO user_chest_opened (user_id, chest_id) VALUES (#{userId}, #{chestId})
+    </insert>
+    <select id="exists" resultType="boolean">
+        SELECT COUNT(*) > 0 FROM user_chest_opened WHERE user_id = #{userId} AND chest_id = #{chestId}
+    </select>
+    <select id="selectChestIdsByUserId" resultType="java.lang.String">
+        SELECT chest_id FROM user_chest_opened WHERE user_id = #{userId}
+    </select>
+</mapper>

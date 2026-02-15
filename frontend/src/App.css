@@ -1,0 +1,219 @@
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* 配队页：整体靠左，大屏下不居中 */
+.app.app-team {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.app-with-nav .app-main {
+  padding-bottom: 72px;
+  min-height: 50vh;
+}
+
+.app-explore .app-main {
+  min-height: 75vh;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-explore .app-main > * {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 战斗页填满视口 */
+.app.app-battle {
+  max-width: none;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.app.app-battle .app-header {
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.app-loading,
+.app-error {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+}
+
+.app-error .hint {
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  color: var(--text-muted);
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  margin: 0;
+  color: var(--text);
+}
+
+.app-header .subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.app-header .header-user {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.app-header .header-username {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.app-header .header-logout {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.start-section {
+  text-align: center;
+  padding: 2rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.error-msg {
+  color: var(--enemy);
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* 胜利弹框 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  min-width: 280px;
+  max-width: 90vw;
+}
+
+.victory-modal .victory-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  color: var(--ally);
+  text-align: center;
+}
+
+.victory-modal .victory-subtitle {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.victory-drops {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.victory-drops li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.victory-drops li:last-child {
+  border-bottom: none;
+}
+
+.victory-drops .drop-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.victory-drops .drop-name {
+  font-weight: 500;
+  flex: 1;
+}
+
+.victory-drops .drop-qty {
+  color: var(--text-muted);
+}
+
+.victory-drops .no-drops {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.victory-modal .victory-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+/* 战败弹窗 */
+.defeat-modal .defeat-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  color: var(--enemy);
+  text-align: center;
+}
+
+.defeat-modal .defeat-subtitle {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.defeat-modal .defeat-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+}

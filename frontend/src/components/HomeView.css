@@ -1,0 +1,140 @@
+.home-view {
+  padding: 1rem 1.25rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-bottom: 5rem;
+  box-sizing: border-box;
+}
+
+.home-profile {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .home-profile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.profile-card-currency {
+  min-width: 0;
+}
+
+.profile-currency-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.profile-card {
+  padding: 0.85rem 0.5rem;
+  background: var(--bg-panel, #252536);
+  border: 1px solid var(--border, #3d3d5c);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.profile-label {
+  font-size: 0.8rem;
+  color: var(--text-muted, #999);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: center;
+}
+
+.profile-value,
+.profile-value-with-icon {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text, #e8e8e8);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.profile-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  object-fit: contain;
+}
+
+.profile-value-with-icon .mora {
+  color: #eab308;
+}
+
+.profile-value-with-icon .primogems {
+  color: #38bdf8;
+}
+
+.home-modes {
+  margin-bottom: 1rem;
+}
+
+.modes-title {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.mode-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mode-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-panel);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s, filter 0.2s;
+}
+
+.mode-card:hover {
+  border-color: var(--accent, #7c3aed);
+  filter: brightness(1.05);
+}
+
+.mode-card:disabled,
+.mode-card.mode-explore {
+  opacity: 0.9;
+}
+
+.mode-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.mode-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mode-desc {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.mode-battle .mode-icon { filter: none; }
+.mode-explore .mode-desc { color: var(--text-muted); }

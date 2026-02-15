@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.MonsterMapper">
+
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.MonsterPO">
+        <id column="id" property="id"/>
+        <result column="code" property="code"/>
+        <result column="name" property="name"/>
+        <result column="element" property="element"/>
+        <result column="weapon_type" property="weaponType"/>
+        <result column="max_hp" property="maxHp"/>
+        <result column="attack" property="attack"/>
+        <result column="defense" property="defense"/>
+        <result column="speed" property="speed"/>
+        <result column="max_energy" property="maxEnergy"/>
+        <result column="portrait_url" property="portraitUrl"/>
+        <result column="skill_ids" property="skillIds"/>
+        <result column="passive_ids" property="passiveIds"/>
+        <result column="crit_rate" property="critRate"/>
+        <result column="crit_damage" property="critDamage"/>
+        <result column="exp_on_death" property="expOnDeath"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT id, code, name, element, weapon_type, max_hp, attack, defense, speed, max_energy, exp_on_death, portrait_url, skill_ids, passive_ids, crit_rate, crit_damage
+        FROM monster
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT id, code, name, element, weapon_type, max_hp, attack, defense, speed, max_energy, exp_on_death, portrait_url, skill_ids, passive_ids, crit_rate, crit_damage
+        FROM monster
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByCode" resultMap="BaseResultMap">
+        SELECT id, code, name, element, weapon_type, max_hp, attack, defense, speed, max_energy, exp_on_death, portrait_url, skill_ids, passive_ids, crit_rate, crit_damage
+        FROM monster
+        WHERE code = #{code}
+    </select>
+</mapper>

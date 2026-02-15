@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.PlayerCharacterMapper">
+
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.PlayerCharacterPO">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="character_code" property="characterCode"/>
+        <result column="name" property="name"/>
+        <result column="element" property="element"/>
+        <result column="weapon_type" property="weaponType"/>
+        <result column="level" property="level"/>
+        <result column="current_exp" property="currentExp"/>
+        <result column="max_hp" property="maxHp"/>
+        <result column="attack" property="attack"/>
+        <result column="defense" property="defense"/>
+        <result column="speed" property="speed"/>
+        <result column="portrait_url" property="portraitUrl"/>
+        <result column="skill_ids" property="skillIds"/>
+        <result column="crit_rate" property="critRate"/>
+        <result column="crit_damage" property="critDamage"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT id, user_id, character_code, name, element, weapon_type, level, current_exp, max_hp, attack, defense, speed, portrait_url, skill_ids, crit_rate, crit_damage
+        FROM player_character
+        WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectByIdAndUserId" resultMap="BaseResultMap">
+        SELECT id, user_id, character_code, name, element, weapon_type, level, current_exp, max_hp, attack, defense, speed, portrait_url, skill_ids, crit_rate, crit_damage
+        FROM player_character
+        WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO player_character (user_id, character_code, name, element, weapon_type, level, current_exp, max_hp, attack, defense, speed, portrait_url, skill_ids, crit_rate, crit_damage)
+        VALUES (#{userId}, #{characterCode}, #{name}, #{element}, #{weaponType}, #{level}, #{currentExp}, #{maxHp}, #{attack}, #{defense}, #{speed}, #{portraitUrl}, #{skillIds}, #{critRate}, #{critDamage})
+    </insert>
+
+    <update id="updateLevelExp">
+        UPDATE player_character
+        SET level = #{level}, current_exp = #{currentExp}
+        WHERE id = #{id} AND user_id = #{userId}
+    </update>
+</mapper>

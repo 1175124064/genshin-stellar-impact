@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.WeaponInstanceMapper">
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.WeaponInstancePO">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="template_id" property="templateId"/>
+        <result column="sub_1_type" property="sub1Type"/>
+        <result column="sub_1_value" property="sub1Value"/>
+        <result column="sub_2_type" property="sub2Type"/>
+        <result column="sub_2_value" property="sub2Value"/>
+        <result column="sub_3_type" property="sub3Type"/>
+        <result column="sub_3_value" property="sub3Value"/>
+        <result column="sub_4_type" property="sub4Type"/>
+        <result column="sub_4_value" property="sub4Value"/>
+    </resultMap>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO weapon_instance (user_id, template_id, sub_1_type, sub_1_value, sub_2_type, sub_2_value, sub_3_type, sub_3_value, sub_4_type, sub_4_value)
+        VALUES (#{userId}, #{templateId}, #{sub1Type}, #{sub1Value}, #{sub2Type}, #{sub2Value}, #{sub3Type}, #{sub3Value}, #{sub4Type}, #{sub4Value})
+    </insert>
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT id, user_id, template_id, sub_1_type, sub_1_value, sub_2_type, sub_2_value, sub_3_type, sub_3_value, sub_4_type, sub_4_value FROM weapon_instance WHERE id = #{id}
+    </select>
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT id, user_id, template_id, sub_1_type, sub_1_value, sub_2_type, sub_2_value, sub_3_type, sub_3_value, sub_4_type, sub_4_value FROM weapon_instance WHERE user_id = #{userId} ORDER BY id
+    </select>
+    <delete id="deleteById">
+        DELETE FROM weapon_instance WHERE id = #{id}
+    </delete>
+</mapper>

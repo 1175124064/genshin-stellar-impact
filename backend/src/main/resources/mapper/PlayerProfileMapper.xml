@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.PlayerProfileMapper">
+
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.PlayerProfilePO">
+        <id column="user_id" property="userId"/>
+        <result column="level" property="level"/>
+        <result column="current_exp" property="currentExp"/>
+        <result column="mora" property="mora"/>
+        <result column="diamonds" property="diamonds"/>
+        <result column="stored_exp" property="storedExp"/>
+    </resultMap>
+
+    <insert id="insert">
+        INSERT INTO player_profile (user_id, level, current_exp, mora, diamonds, stored_exp)
+        VALUES (#{userId}, #{level}, #{currentExp}, #{mora}, #{diamonds}, #{storedExp})
+    </insert>
+
+    <update id="update">
+        UPDATE player_profile
+        SET level = #{level}, current_exp = #{currentExp}, mora = #{mora}, diamonds = #{diamonds}, stored_exp = #{storedExp}
+        WHERE user_id = #{userId}
+    </update>
+
+    <update id="addMora">
+        UPDATE player_profile
+        SET mora = IFNULL(mora, 0) + #{amount}
+        WHERE user_id = #{userId}
+    </update>
+
+    <update id="addDiamonds">
+        UPDATE player_profile
+        SET diamonds = IFNULL(diamonds, 0) + #{amount}
+        WHERE user_id = #{userId}
+    </update>
+
+    <update id="addStoredExp">
+        UPDATE player_profile
+        SET stored_exp = IFNULL(stored_exp, 0) + #{amount}
+        WHERE user_id = #{userId}
+    </update>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT user_id, level, current_exp, mora, diamonds, stored_exp
+        FROM player_profile
+        WHERE user_id = #{userId}
+    </select>
+</mapper>

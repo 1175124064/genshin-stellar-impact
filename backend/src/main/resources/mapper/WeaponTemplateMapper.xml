@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.WeaponTemplateMapper">
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.WeaponTemplatePO">
+        <id column="id" property="id"/>
+        <result column="code" property="code"/>
+        <result column="name" property="name"/>
+        <result column="weapon_type" property="weaponType"/>
+        <result column="rarity" property="rarity"/>
+        <result column="main_stat_type" property="mainStatType"/>
+        <result column="main_stat_value" property="mainStatValue"/>
+        <result column="icon_path" property="iconPath"/>
+    </resultMap>
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT id, code, name, weapon_type, rarity, main_stat_type, main_stat_value, icon_path FROM weapon_template
+    </select>
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT id, code, name, weapon_type, rarity, main_stat_type, main_stat_value, icon_path FROM weapon_template WHERE id = #{id}
+    </select>
+    <select id="selectByCode" resultMap="BaseResultMap">
+        SELECT id, code, name, weapon_type, rarity, main_stat_type, main_stat_value, icon_path FROM weapon_template WHERE code = #{code}
+    </select>
+</mapper>

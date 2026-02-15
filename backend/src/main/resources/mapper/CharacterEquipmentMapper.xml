@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anime.battle.mapper.CharacterEquipmentMapper">
+    <resultMap id="BaseResultMap" type="com.anime.battle.entity.CharacterEquipmentPO">
+        <id column="player_character_id" property="playerCharacterId"/>
+        <result column="weapon_instance_id" property="weaponInstanceId"/>
+        <result column="artifact_head_id" property="artifactHeadId"/>
+        <result column="artifact_hands_id" property="artifactHandsId"/>
+        <result column="artifact_body_id" property="artifactBodyId"/>
+        <result column="artifact_feet_id" property="artifactFeetId"/>
+    </resultMap>
+    <insert id="insert">
+        INSERT INTO character_equipment (player_character_id, weapon_instance_id, artifact_head_id, artifact_hands_id, artifact_body_id, artifact_feet_id)
+        VALUES (#{playerCharacterId}, #{weaponInstanceId}, #{artifactHeadId}, #{artifactHandsId}, #{artifactBodyId}, #{artifactFeetId})
+    </insert>
+    <update id="update">
+        UPDATE character_equipment
+        SET weapon_instance_id = #{weaponInstanceId}, artifact_head_id = #{artifactHeadId}, artifact_hands_id = #{artifactHandsId}, artifact_body_id = #{artifactBodyId}, artifact_feet_id = #{artifactFeetId}
+        WHERE player_character_id = #{playerCharacterId}
+    </update>
+    <select id="selectByPlayerCharacterId" resultMap="BaseResultMap">
+        SELECT player_character_id, weapon_instance_id, artifact_head_id, artifact_hands_id, artifact_body_id, artifact_feet_id
+        FROM character_equipment WHERE player_character_id = #{playerCharacterId}
+    </select>
+</mapper>
